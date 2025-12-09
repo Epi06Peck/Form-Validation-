@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Event Booking - Practice</title>
+    <link rel="stylesheet" href="style-booking.css" />
+    <script src="booking.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>Tech Summit Ticket Sales</h1>
+    </header>
+
+    <article>
+      <section>
+        <h2>Book Your Tickets</h2>
+        <form id="ticketForm" name="ticketForm" method="get" action="thankyou.html">
+
+          <fieldset id="contact">
+            <legend>Contact Information</legend>
+            <label for="nameBox">Full Name*</label>
+            <input name="fullName" id="nameBox" type="text" required />
+
+            <label for="emailBox">E-mail*</label>
+            <input name="email" id="emailBox" type="email" required />
+
+            <label for="promoBox">Promo Code</label>
+            <input name="promoCode" id="promoBox" type="text" />
+          </fieldset>
+
+          <fieldset id="ticketOptions">
+            <legend>Ticket & Add-ons</legend>
+            <label for="ticketType">Ticket Type</label>
+            <select id="ticketType" name="ticketOption" size="4">
+              <option value="0">Select a Ticket Package</option>
+              <option value="150">Standard Pass ($150)</option>
+              <option value="250">VIP Pass ($250)</option>
+              <option value="400">All-Access Pass ($400)</option>
+            </select>
+            
+            <label for="qtyBox">Quantity</label>
+            <input type="number" min="1" max="5" id="qtyBox" name="ticketQuantity" value="1" />
+            <span> tickets</span>
+
+            <label for="lunchPack">Lunch Package ($25 ea.)</label>
+            <input type="checkbox" name="lunchPack" id="lunchCB" value="25" />
+          </fieldset>
+
+          <input id="bookSubmit" type="submit" value="Book Now" />
+        </form>
+      </section>
+
+      <aside id="summaryAside">
+        <table>
+          <caption>
+            Order Summary
+          </caption>
+          <tr>
+            <th>Name:</th>
+            <td><span id="sumName"></span></td>
+          </tr>
+          <tr>
+            <th>Email:</th>
+            <td><span id="sumEmail"></span></td>
+          </tr>
+          <tr>
+            <th>Ticket Type:</th>
+            <td><span id="sumTicketType"></span></td>
+          </tr>
+          <tr>
+            <th>Quantity:</th>
+            <td><span id="sumQuantity"></span></td>
+          </tr>
+          <tr>
+            <th>Lunch Package:</th>
+            <td><span id="sumLunch"></span></td>
+          </tr>
+          <tr>
+            <th>**TOTAL**</th>
+            <td><span id="sumTotal"></span></td>
+          </tr>
+        </table>
+      </aside>
+    </article>
+  </body>
+</html>
